@@ -6,20 +6,26 @@ Repositório com os exercícios e atividades dos cursos que faço na [DIO](https
 
 ### Formação Análise de Dados com Excel e IA
 
-Pasta: `Formação_Analise_de_Dados_com_Excel_e_IA`
+Pasta: [`Formação_Analise_de_Dados_com_Excel_e_IA`](Forma%C3%A7%C3%A3o_Analise_de_Dados_com_Excel_e_IA)
 
-**Fórmulas Aplicadas no Excel com IA e Claude**
-
-- Fórmulas Matemáticas
-- Fórmulas de Busca e Texto
-
-**Tabelas e Análise de Dados: Excel com IA e Claude**
+**1. Tabelas e Análise de Dados: Excel com IA e Claude**
 
 - Introdução ao Excel 365
 - Como Criar e Trabalhar com Tabelas no Excel
 - Como Criar e Trabalhar com Tabelas Dinâmicas no Excel
 - Formatações Condicionais e Validações de Dados no Excel
-- Criando uma Ferramenta de Controle de Investimentos com Excel
+- Criando uma Ferramenta de Controle de Investimentos com Excel (desafio com repositório próprio)
+
+**2. Fórmulas Aplicadas no Excel com IA e Claude**
+
+- Fórmulas Matemáticas
+- Fórmulas de Busca e Texto
+- Criando um Organizador de Declaração de Imposto de Renda (desafio com repositório próprio)
+
+**3. Criando Dashboards com Excel, IA e Claude**
+
+- Introdução a Dashboards: mapa mental e material de apoio sobre objetivo, OKR, KPI e perguntas de negócio.
+- [Utilizando Copilot para escrever consultas SQL](Forma%C3%A7%C3%A3o_Analise_de_Dados_com_Excel_e_IA/3-Criando_Dashboards_com_Excel_IA_Claude/2-Utilizando_Copilot_para_escrever_consultas_SQL/e-cards): projeto **e-cards**, um banco de dados MySQL de cartas Pokémon TCG, com modelagem, normalização, seeds e view. O README do projeto explica tudo em detalhe.
 
 ### SQL Database Specialist
 
@@ -30,3 +36,4 @@ Pasta: `SQL_Database_Specialist` (Ainda sem arquivos)
 | Desafio | Repositório |
 |---|---|
 | Ferramenta de Controle de Investimentos em Fundos Imobiliários (Excel) | [controle-investimentos-excel](https://github.com/VanderDaCosta/controle-investimentos-excel) |
+| Organizador de Dados para Declaração de Imposto de Renda (Excel) | [organizador-imposto-renda-excel](https://github.com/VanderDaCosta/organizador-imposto-renda-excel) |

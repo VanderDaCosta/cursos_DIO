@@ -1,6 +1,6 @@
 # Arquivos temporários do Excel (aparecem enquanto a planilha está aberta)
 ~$*
 
-# Desafios que já têm repositório próprio (evita repositório dentro de repositório)
-Formação_Analise_de_Dados_com_Excel_e_IA/Tabelas_e_Analise_de_Dados_Excel_com_IA_e_Claude/5 - Criando uma Ferramenta de Controle de Investimentos com Excel/
-Formação_Analise_de_Dados_com_Excel_e_IA/Formulas_Aplicadas_no_Excel_com_IA_e_Claude/3-Criando_Um_Organizador_Declaracao_de_Imposto_Renda/
+# Repositórios próprios dos desafios (a pasta .git foi renomeada para .git_desafio,
+# para este repositório enxergar os arquivos do desafio sem copiar o histórico do outro)
+.git_desafio/
