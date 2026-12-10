@@ -1,0 +1,139 @@
+# E-Cards: banco de dados de cartas Pokémon TCG (MySQL)
+
+Projeto de estudo da DIO em que modelei e populei um banco de dados relacional para guardar cartas e coleções do Pokémon Trading Card Game, usando um assistente de IA para gerar e revisar os scripts SQL.
+
+Curso: **Utilizando Copilot para escrever consultas SQL**, parte da formação "Análise de Dados com Excel e IA".
+
+## O que foi feito
+
+1. Defini o que uma carta precisa guardar, a partir da anatomia de uma carta real (HP, nome, tipo, estágio, informações, ataque, dano, fraqueza, resistência, recuo e número na coleção). A imagem de referência usada para mapear os campos está em `assets/`.
+2. Escrevi o prompt inicial pedindo duas tabelas ligadas por chave estrangeira, cartas e coleções (`db_scripts/prompts/tcg-cards.txt`).
+3. Revisei os tipos de dados, trocando `VARCHAR(255)` por tamanhos adequados ao domínio e usando inteiros menores nos campos numéricos.
+4. Normalizei o modelo, tirando os valores repetidos de tipo, estágio, fraqueza e resistência para tabelas próprias.
+5. Criei os scripts de carga (seeds) para popular o banco com dados de teste.
+6. Criei uma view que reúne tudo, para consultar uma carta completa sem escrever os JOINs.
+7. Registrei as decisões e a evolução do modelo num documento de arquitetura (`db_scripts/chat_history.md`).
+
+## Estrutura do projeto
+
+```text
+e-cards/
+├── assets/                      imagens de referência da anatomia da carta
+└── db_scripts/
+    ├── chat_history.md          documento de arquitetura e histórico da modelagem
+    ├── prompts/
+    │   └── tcg-cards.txt        prompt inicial usado para gerar as tabelas
+    ├── tables/
+    │   └── 001_create_tables.sql
+    ├── seeds/
+    │   ├── 001_initial_seeds.sql    tipos, estágios, coleções e 16 cartas
+    │   ├── 002_bulk_cards.sql       carga de cartas
+    │   ├── 003_bulk_cards.sql       carga de cartas
+    │   ├── 004_bulk_cards.sql       carga de cartas
+    │   ├── to_migration.ps1         junta os seeds num único arquivo
+    │   └── migration.sql            arquivo gerado pelo script
+    ├── views/
+    │   └── 001_view_cards.sql
+    └── migrations/              reservada para as migrações
+```
+
+## Modelo de dados
+
+Quatro tabelas principais, com integridade garantida por chaves estrangeiras.
+
+```text
+tbl_collections ──┐
+                  ▼
+              tbl_cards ───► tbl_stages
+                  │
+                  ├────────► tbl_types  (tipo da carta)
+                  ├────────► tbl_types  (fraqueza)
+                  └────────► tbl_types  (resistência)
+```
+
+| Tabela | Campos | Papel |
+|---|---|---|
+| `tbl_collections` | `id`, `collectionSetName`, `releaseDate`, `totalCardsInCollection` | Coleções (sets) de cartas |
+| `tbl_types` | `id`, `name` (único) | Tipos de Pokémon, usados no tipo, na fraqueza e na resistência |
+| `tbl_stages` | `id`, `name` (único) | Estágios evolutivos (Basic, Stage 1, Stage 2 e outros) |
+| `tbl_cards` | `id`, `collection_id`, `stage_id`, `type_id`, `hp`, `name`, `info`, `attack`, `damage`, `weak_type_id`, `resist_type_id`, `retreat`, `cardNumberInCollection` | As cartas |
+
+### Decisões de modelagem
+
+- **Tipos de dados enxutos**: `name VARCHAR(80)`, `damage VARCHAR(20)`, `hp` e `cardNumberInCollection` como `SMALLINT UNSIGNED`, `retreat` como `TINYINT UNSIGNED`. O resultado é menos espaço, índices menores e um modelo mais legível.
+- **Normalização**: tipo, estágio, fraqueza e resistência deixaram de ser texto repetido em cada carta e viraram referências para `tbl_types` e `tbl_stages`. Isso evita inconsistências como "Fire" escrito de formas diferentes.
+- **Fraqueza e resistência opcionais**: `weak_type_id` e `resist_type_id` aceitam `NULL`, porque nem toda carta tem essas características.
+- **Índices**: `idx_card_name` para buscas por nome e `idx_collection` para filtrar por coleção.
+- **Dano como texto**: `damage` é `VARCHAR` porque o jogo usa valores como `40+`, `30x` e `Half HP`, que não cabem num número.
+
+## Dados de teste (seeds)
+
+| Tabela | Conteúdo |
+|---|---|
+| `tbl_types` | 11 tipos (Grass, Fire, Water, Lightning, Psychic, Fighting, Darkness, Metal, Dragon, Colorless, Fairy) |
+| `tbl_stages` | 10 estágios (Basic, Stage 1, Stage 2, Baby, EX, GX, V, VMAX, VSTAR, ex) |
+| `tbl_collections` | 3 coleções clássicas: Base Set, Jungle e Fossil |
+| `tbl_cards` | Cargas em quatro arquivos, somando cerca de 100 cartas de teste |
+
+O script `to_migration.ps1` (PowerShell) percorre a pasta de seeds, concatena os arquivos `.sql` e gera o `migration.sql`.
+
+## View `vw_cards_complete`
+
+Reúne `tbl_cards`, `tbl_collections`, `tbl_stages` e `tbl_types` numa consulta só. Usa `INNER JOIN` para coleção, estágio e tipo, que são obrigatórios, e `LEFT JOIN` para fraqueza e resistência, que podem ser nulas.
+
+Campos expostos: `id`, `name`, `hp`, `stage`, `pokemon_type`, `info`, `attack`, `damage`, `weakness`, `resistance`, `retreat`, `cardNumberInCollection`, `collection_id`, `collectionSetName`, `releaseDate` e `totalCardsInCollection`.
+
+Exemplo de consulta, evitando `SELECT *`:
+
+```sql
+SELECT
+    name,
+    hp,
+    stage,
+    pokemon_type,
+    attack,
+    damage,
+    weakness,
+    resistance,
+    retreat,
+    collectionSetName
+FROM vw_cards_complete
+WHERE name = 'Charizard';
+```
+
+## Como executar
+
+Os scripts são para MySQL. Rode nesta ordem, num banco já criado:
+
+1. `db_scripts/tables/001_create_tables.sql`
+2. `db_scripts/seeds/001_initial_seeds.sql`, depois `002`, `003` e `004`
+3. `db_scripts/views/001_view_cards.sql`
+
+Pelo terminal, cada arquivo pode ser executado assim:
+
+```bash
+mysql -u SEU_USUARIO -p NOME_DO_BANCO < db_scripts/tables/001_create_tables.sql
+```
+
+## Limitações conhecidas e próximos passos
+
+A coluna `attack` guarda um único ataque por carta, mas no jogo real uma carta pode ter vários. Os próximos passos registrados no documento de arquitetura são:
+
+1. Normalizar ataques (`tbl_attacks` e `tbl_card_attacks`);
+2. Criar habilidades (`tbl_abilities` e `tbl_card_abilities`);
+3. Criar raridades (`tbl_rarities`);
+4. Criar artistas (`tbl_artists` e `tbl_card_artists`);
+5. Criar imagens das cartas (`tbl_card_images`);
+6. Adicionar índices extras e procedures de pesquisa;
+7. Criar uma API REST usando a view como camada de leitura.
+
+## O que aprendi
+
+**PREENCHER** (o que você praticou e o que mudou na sua forma de escrever consultas SQL com ajuda da IA).
+
+## Tecnologias
+
+- MySQL (DDL, chaves estrangeiras, índices, views)
+- PowerShell (script de concatenação dos seeds)
+- Assistente de IA para gerar e revisar os scripts
+- Git e GitHub para versionamento
