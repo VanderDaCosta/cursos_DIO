@@ -25,7 +25,10 @@ Pasta: [`Formação_Analise_de_Dados_com_Excel_e_IA`](Forma%C3%A7%C3%A3o_Analise
 **3. Criando Dashboards com Excel, IA e Claude**
 
 - Introdução a Dashboards: mapa mental e material de apoio sobre objetivo, OKR, KPI e perguntas de negócio.
-- [Utilizando Copilot para escrever consultas SQL](Forma%C3%A7%C3%A3o_Analise_de_Dados_com_Excel_e_IA/3-Criando_Dashboards_com_Excel_IA_Claude/2-Utilizando_Copilot_para_escrever_consultas_SQL/e-cards): projeto **e-cards**, um banco de dados MySQL de cartas Pokémon TCG, com modelagem, normalização, seeds e view. O README do projeto explica tudo em detalhe.
+- [Utilizando Copilot para escrever consultas SQL](Forma%C3%A7%C3%A3o_Analise_de_Dados_com_Excel_e_IA/3-Criando_Dashboards_com_Excel_IA_Claude/2-%20Utilizando_Copilot_para_escrever_consultas_SQL/e-cards): projeto **e-cards**, um banco de dados MySQL de cartas Pokémon TCG, com modelagem, normalização, seeds e view. O README do projeto explica tudo em detalhe.
+- Criando um Processo de ETL com Excel e Power Query
+- Analisando Bases de Dados com Excel e Copilot
+- Criando um Dashboard de Vendas do Xbox com Excel (desafio com repositório próprio)
 
 ### SQL Database Specialist
 
@@ -37,3 +40,4 @@ Pasta: `SQL_Database_Specialist` (Ainda sem arquivos)
 |---|---|
 | Ferramenta de Controle de Investimentos em Fundos Imobiliários (Excel) | [controle-investimentos-excel](https://github.com/VanderDaCosta/controle-investimentos-excel) |
 | Organizador de Dados para Declaração de Imposto de Renda (Excel) | [organizador-imposto-renda-excel](https://github.com/VanderDaCosta/organizador-imposto-renda-excel) |
+| Dashboard de Vendas de Assinaturas do Xbox Game Pass (Excel) | [dashboard-vendas-xbox-excel](https://github.com/VanderDaCosta/dashboard-vendas-xbox-excel) |
