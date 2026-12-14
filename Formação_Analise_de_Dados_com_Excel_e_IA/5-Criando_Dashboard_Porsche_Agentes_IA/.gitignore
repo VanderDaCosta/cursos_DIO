@@ -1,0 +1,9 @@
+# Base com nomes de clientes e vendedores: fica fora do repositório
+BasePorscheSanitizada.xlsx
+
+# Material de apoio do curso
+1-Materiais de apoio/
+
+# Arquivos do sistema
+Thumbs.db
+.DS_Store

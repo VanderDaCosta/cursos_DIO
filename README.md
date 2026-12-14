@@ -30,6 +30,14 @@ Pasta: [`Formação_Analise_de_Dados_com_Excel_e_IA`](Forma%C3%A7%C3%A3o_Analise
 - Analisando Bases de Dados com Excel e Copilot
 - Criando um Dashboard de Vendas do Xbox com Excel (desafio com repositório próprio)
 
+**4. AI Reports: Excel, GPT Agents e Claude**
+
+- Materiais de apoio, scripts e bases do projeto de dados da Porsche (base crua e base sanitizada).
+
+**5. Criando Dashboard Porsche com Agentes de IA**
+
+- Dashboard em HTML com filtros e perguntas de negócio sobre vendas de Porsche, publicado no GitHub Pages (desafio com repositório próprio)
+
 ### SQL Database Specialist
 
 Pasta: `SQL_Database_Specialist` (Ainda sem arquivos)
@@ -41,3 +49,4 @@ Pasta: `SQL_Database_Specialist` (Ainda sem arquivos)
 | Ferramenta de Controle de Investimentos em Fundos Imobiliários (Excel) | [controle-investimentos-excel](https://github.com/VanderDaCosta/controle-investimentos-excel) |
 | Organizador de Dados para Declaração de Imposto de Renda (Excel) | [organizador-imposto-renda-excel](https://github.com/VanderDaCosta/organizador-imposto-renda-excel) |
 | Dashboard de Vendas de Assinaturas do Xbox Game Pass (Excel) | [dashboard-vendas-xbox-excel](https://github.com/VanderDaCosta/dashboard-vendas-xbox-excel) |
+| Dashboard de Vendas Porsche (HTML, GitHub Pages) | [dashboard_porsche_sales](https://github.com/VanderDaCosta/dashboard_porsche_sales) |
